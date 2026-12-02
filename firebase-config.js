@@ -1,11 +1,11 @@
-// Firebase web app configuration for Emery's Seasonings.
+// Firebase web app configuration for Black Shirts Only.
 // These values identify the Firebase project and are safe for browser use.
 export default {
-  apiKey: 'AIzaSyDlWUA50ohTiUDYKGPuRWqI3O1kqHyJYPc',
-  authDomain: 'emery-s-seasonings.firebaseapp.com',
-  projectId: 'emery-s-seasonings',
-  storageBucket: 'emery-s-seasonings.firebasestorage.app',
-  messagingSenderId: '718274315121',
-  appId: '1:718274315121:web:7b15aa0c617aa545592cd0',
-  measurementId: 'G-0SNT67MNNR'
+  apiKey: 'AIzaSyCnN2IJVbCwneASxZPQoAYGAMQ8dE2WkJE',
+  authDomain: 'black-tee-bbefc.firebaseapp.com',
+  projectId: 'black-tee-bbefc',
+  storageBucket: 'black-tee-bbefc.firebasestorage.app',
+  messagingSenderId: '734835642793',
+  appId: '1:734835642793:web:307fe2183067d1041074b8',
+  measurementId: 'G-BHYDS13RPL'
 };
