@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Black Shirts Only — carefully considered black tees, made for everyday wear.">
+  <title>Black Shirts Only — The black tee, done right.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">THE EVERYDAY UNIFORM, FIGURED OUT <span>—</span> FREE SHIPPING OVER $75</div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Black Shirts Only home">BLACK SHIRTS <span>ONLY<span class="wordmark-dot">.</span></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Shop all</a><a href="#about">Our standard</a><a href="#fit">Find your fit</a>
+    </nav>
+    <button class="cart-trigger" aria-label="Open shopping bag">BAG <span class="cart-count">0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A small wardrobe revolution</p>
+        <h1>THE BLACK TEE.<br><span>NO NOTES.</span></h1>
+        <p class="hero-description">The one you reach for first. Thoughtfully made, ridiculously wearable, and always in black.</p>
+        <a class="button button-light" href="#shop">SHOP THE COLLECTION <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="star">✳</span> 100% good taste. 0% overthinking.</div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Black shirt styled in a minimal studio">
+        <div class="hero-sticker">YOUR<br>NEW<br>FAVORITE<span>®</span></div>
+        <div class="hero-caption">01 / THE ORIGINAL</div>
+      </div>
+      <div class="hero-index">EST. FOR EVERY DAY <span>●</span> NO. 001</div>
+    </section>
+
+    <section class="ticker" aria-label="Our promise"><div>LESS CHOOSING, MORE LIVING <span>✳</span> GOOD FIT, GREAT FEEL <span>✳</span> ALWAYS BLACK <span>✳</span> LESS CHOOSING, MORE LIVING <span>✳</span> GOOD FIT, GREAT FEEL <span>✳</span> ALWAYS BLACK <span>✳</span></div></section>
+
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">The lineup</p><h2>ONE COLOR.<br><span>ALL THE OPTIONS.</span></h2></div>
+        <p class="section-intro">Different cuts, same commitment: your new most-worn shirt.</p>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filter-list" role="group" aria-label="Filter products">
+          <button class="filter-button active" data-filter="all">ALL TEES <span>04</span></button>
+          <button class="filter-button" data-filter="classic">CLASSIC</button>
+          <button class="filter-button" data-filter="relaxed">RELAXED</button>
+          <button class="filter-button" data-filter="heavyweight">HEAVYWEIGHT</button>
+        </div>
+        <label class="sort-control">SORT <select id="sort-products" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="manifesto" id="about">
+      <div class="manifesto-image" role="img" aria-label="Simple black cotton fabric detail"><span>NOT JUST ANOTHER TEE.</span></div>
+      <div class="manifesto-copy"><p class="eyebrow">Our standard</p><h2>BLACK IS A<br><em>GOOD</em> PLACE<br>TO START.</h2><p>We believe getting dressed should be the easy part. So we put the work into the details: soft cotton, considered fits, and the kind of quality that earns a permanent spot in your weekly rotation.</p><a class="text-link" href="#fit">THE DETAILS, PLEASE <span>↗</span></a><div class="manifesto-number">BSO / 001</div></div>
+    </section>
+
+    <section class="details-section section-wrap" id="fit">
+      <div class="details-heading"><p class="eyebrow">A little more about it</p><h2>THE GOOD<br><span>STUFF.</span></h2></div>
+      <div class="detail-list">
+        <article class="detail-item"><span class="detail-no">01</span><div><h3>SOFT, NOT FUSSY</h3><p>100% cotton jersey that feels broken-in from the first wear. No complicated care routine required.</p></div><span class="detail-mark">✳</span></article>
+        <article class="detail-item"><span class="detail-no">02</span><div><h3>MADE TO MAKE SENSE</h3><p>Thoughtful construction, reliable shape, and a neckline that knows how to hold its own.</p></div><span class="detail-mark">✳</span></article>
+        <article class="detail-item"><span class="detail-no">03</span><div><h3>YOUR FIT, YOUR RULES</h3><p>From neat and classic to roomy and relaxed, choose the silhouette that feels like you.</p></div><span class="detail-mark">✳</span></article>
+      </div>
+    </section>
+
+    <section class="last-call"><p class="eyebrow">Meet your new default</p><h2>YOU CAN'T<br>HAVE TOO MANY.</h2><a class="button button-dark" href="#shop">PICK YOUR TEE <span aria-hidden="true">↗</span></a><span class="last-call-spark">✳</span></section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark footer-mark" href="#top">BLACK SHIRTS <span>ONLY<span class="wordmark-dot">.</span></span></a><p>THE DAILY UNIFORM, WITHOUT THE DRAMA.</p><div class="footer-bottom"><span>© 2025 BLACK SHIRTS ONLY</span><a href="mailto:hello@blackshirtsonly.example">SAY HELLO ↗</a><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <div class="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="cart-header"><div><p class="eyebrow">Your good choices</p><h2>THE BAG <span class="cart-count">0</span></h2></div><button class="cart-close" aria-label="Close shopping bag">×</button></div>
+    <div class="cart-items"></div>
+    <div class="cart-empty"><span>✳</span><p>Your bag is taking a breather.</p><a href="#shop" class="text-link">FIND YOUR TEE ↗</a></div>
+    <div class="cart-footer"><p class="shipping-note">You’re <strong class="shipping-amount">$75</strong> away from free shipping.</p><div class="subtotal"><span>SUBTOTAL</span><strong>$0.00</strong></div><button class="button button-dark checkout-button">CHECK OUT <span>↗</span></button><p class="checkout-note">Shipping and taxes calculated at checkout.</p></div>
+  </aside>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
