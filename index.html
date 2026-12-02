@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="account-ui.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -24,7 +25,7 @@
     <section class="product-section" id="product">
       <div class="product-gallery">
         <div class="gallery-label">NO. 001 / BLACK</div>
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=90" alt="Classic black cotton T-shirt">
+        <img src="https://images.unsplash.com/photo-1583743814966-8936f37f4678?auto=format&fit=crop&w=1200&q=90" alt="Black cotton T-shirt">
         <div class="gallery-caption"><span>CLASSIC FIT</span><span>FRONT VIEW</span></div>
       </div>
 
@@ -33,7 +34,6 @@
         <h1>The<br>Black Tee</h1>
         <div class="price-row"><p class="price">$32.00</p><p class="rating"><span>★★★★★</span> 4.9</p></div>
         <p class="description">One dependable tee. Soft, breathable cotton with an easy classic fit—made for everyday wear and available in exactly one color.</p>
-
         <div class="selector">
           <div class="selector-heading"><span>SELECT SIZE</span><button class="size-guide" type="button">SIZE GUIDE</button></div>
           <div class="size-options" role="group" aria-label="Choose a size">
@@ -44,18 +44,15 @@
           </div>
           <p class="selection-status" aria-live="polite">Choose your size</p>
         </div>
-
         <button class="add-button" type="button" disabled><span>ADD TO BAG</span><span>$32.00</span></button>
         <div class="service-row"><span>FREE SHIPPING OVER $75</span><span>EASY 30-DAY RETURNS</span></div>
       </div>
     </section>
 
     <section class="manifesto" id="story">
-      <p class="eyebrow">The whole point</p>
-      <h2>ONE COLOR.<br>ONE PERFECT TEE.</h2>
+      <p class="eyebrow">The whole point</p><h2>ONE COLOR.<br>ONE PERFECT TEE.</h2>
       <p>We removed the noise. No seasonal palettes, no endless cuts—just a black tee that feels right and earns its place in your daily rotation.</p>
     </section>
-
     <section class="details-section" id="details">
       <div class="details-heading"><p class="eyebrow">The construction</p><h2>THREE THINGS<br>DONE WELL.</h2></div>
       <div class="detail-list">
@@ -64,15 +61,10 @@
         <article><span>03</span><div><h3>TRUE BLACK</h3><p>A deep, consistent color that works with everything you own.</p></div></article>
       </div>
     </section>
-
-    <section class="final-call">
-      <div><p class="eyebrow">Ready when you are</p><h2>MAKE IT YOUR<br>EVERYDAY.</h2></div>
-      <a class="button-light" href="#product">CHOOSE YOUR SIZE <span>↗</span></a>
-    </section>
+    <section class="final-call"><div><p class="eyebrow">Ready when you are</p><h2>MAKE IT YOUR<br>EVERYDAY.</h2></div><a class="button-light" href="#product">CHOOSE YOUR SIZE <span>↗</span></a></section>
   </main>
 
   <footer class="site-footer"><a class="wordmark" href="#top">BLACK SHIRTS ONLY<span>.</span></a><p>ONE GREAT TEE. THAT’S THE WHOLE IDEA.</p><div><span>© 2026</span><a href="mailto:hello@blackshirtsonly.com">HELLO@BLACKSHIRTSONLY.COM</a></div></footer>
-
   <div class="cart-backdrop" hidden></div>
   <aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
     <div class="cart-header"><div><p class="eyebrow">Your selection</p><h2>YOUR BAG <span class="cart-count">0</span></h2></div><button class="cart-close" type="button" aria-label="Close shopping bag">×</button></div>
@@ -81,7 +73,6 @@
     <div class="cart-footer"><p class="shipping-note">You're <strong>$75.00</strong> away from free shipping.</p><div class="subtotal"><span>SUBTOTAL</span><strong>$0.00</strong></div><button class="checkout-button" type="button">CHECKOUT <span>↗</span></button></div>
   </aside>
   <div class="toast" role="status" aria-live="polite"></div>
-
   <dialog class="size-dialog" aria-labelledby="size-dialog-title"><button class="dialog-close" type="button" aria-label="Close size guide">×</button><p class="eyebrow">Fit guide</p><h2 id="size-dialog-title">FIND YOUR SIZE</h2><p>Our tee has an easy, classic fit. Choose the size you normally wear for the intended silhouette.</p><div class="size-table"><div><strong>SIZE</strong><strong>FIT</strong></div><div><span>S</span><span>Classic</span></div><div><span>M</span><span>Classic</span></div><div><span>L</span><span>Classic</span></div><div><span>XL</span><span>Classic</span></div></div></dialog>
 </body>
 </html>
