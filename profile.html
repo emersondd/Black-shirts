@@ -1,36 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111111">
-  <meta name="description" content="Manage your Black Shirts Only account and saved delivery details.">
-  <title>Your Profile — Black Shirts Only</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171713">
+  <title>My Profile — Black Shirts Only</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="account-ui.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="profile.css">
   <script type="module" src="profile.js"></script>
 </head>
-<body>
-  <div class="announcement"><span>THE ONE TEE</span><span>BLACK / COTTON / EVERY DAY</span><span>FREE SHIPPING OVER $75</span></div>
-  <header class="site-header"><a class="wordmark" href="index.html">BLACK SHIRTS ONLY<span>.</span></a><nav class="main-nav" aria-label="Main navigation"><a href="index.html#product">THE TEE</a><a href="index.html#story">WHY ONE?</a></nav><a class="profile-back" href="index.html">BACK TO SHOP</a></header>
-  <main class="profile-page">
-    <section class="profile-card" aria-labelledby="profile-title">
-      <div class="profile-header"><div><p class="eyebrow">Your account</p><h1 id="profile-title">MY PROFILE</h1></div><button class="signout-button profile-signout" type="button" hidden>SIGN OUT</button></div>
+<body class="profile-shell">
+  <aside class="profile-sidebar">
+    <a class="profile-brand" href="index.html" aria-label="Black Shirts Only home">BLACK SHIRTS ONLY<span>.</span></a>
+    <nav class="profile-nav" aria-label="Profile navigation">
+      <a class="active" href="profile.html"><span>01</span> MY PROFILE</a>
+      <a href="index.html#product"><span>02</span> SHOP THE TEE</a>
+    </nav>
+    <button class="profile-signout profile-side-signout" type="button" hidden>SIGN OUT</button>
+  </aside>
+
+  <main class="profile-main">
+    <header class="profile-topbar">
+      <a class="profile-mobile-brand" href="index.html">BLACK SHIRTS ONLY<span>.</span></a>
+      <a class="profile-back-link" href="index.html">← BACK TO STORE</a>
+    </header>
+
+    <section class="profile-content" aria-labelledby="profile-title">
+      <div class="profile-heading">
+        <div><p class="profile-kicker">CUSTOMER ACCOUNT</p><h1 id="profile-title">MY PROFILE</h1></div>
+        <div class="profile-avatar" aria-hidden="true">BS</div>
+      </div>
+
       <p class="profile-loading" role="status">Checking your account…</p>
-      <div class="profile-signed-out" hidden><p class="profile-intro">Sign in from the storefront to view and edit your saved details.</p><a href="index.html#account">GO TO SIGN IN →</a></div>
-      <div class="profile-editor" hidden><p class="profile-intro profile-email"></p>
+
+      <div class="profile-signed-out" hidden>
+        <div class="profile-empty-state"><span>01</span><h2>SIGN IN REQUIRED</h2><p>Sign in to view and edit your saved customer details.</p><a class="profile-primary-action" href="account.html">GO TO SIGN IN →</a></div>
+      </div>
+
+      <div class="profile-editor" hidden>
+        <div class="profile-summary">
+          <p>EMAIL</p><strong class="profile-email"></strong>
+        </div>
+
         <form class="profile-page-form">
-          <label>Full name<input name="fullName" autocomplete="name" required maxlength="100"></label>
-          <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-          <label>Address line 1<input name="address1" autocomplete="address-line1" maxlength="150"></label>
-          <label>Address line 2 <span class="optional">OPTIONAL</span><input name="address2" autocomplete="address-line2" maxlength="150"></label>
-          <div class="address-row"><label>City<input name="city" autocomplete="address-level2" maxlength="100"></label><label>State / region<input name="region" autocomplete="address-level1" maxlength="100"></label></div>
-          <div class="address-row"><label>Postal code<input name="postalCode" autocomplete="postal-code" maxlength="20"></label><label>Country<input name="country" autocomplete="country-name" maxlength="100"></label></div>
-          <button class="profile-save" type="submit">SAVE MY DETAILS</button>
+          <section class="profile-form-section">
+            <div class="profile-section-heading"><span>01</span><div><p>CUSTOMER DETAILS</p><h2>ABOUT YOU</h2></div></div>
+            <div class="profile-fields profile-fields-two">
+              <label>Full name<input name="fullName" autocomplete="name" required maxlength="100" placeholder="Your full name"></label>
+              <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Your phone number"></label>
+            </div>
+          </section>
+
+          <section class="profile-form-section">
+            <div class="profile-section-heading"><span>02</span><div><p>DELIVERY DETAILS</p><h2>YOUR ADDRESS</h2></div></div>
+            <div class="profile-fields">
+              <label>Address line 1<input name="address1" autocomplete="address-line1" maxlength="150" placeholder="Street address"></label>
+              <label>Address line 2 <span class="optional">OPTIONAL</span><input name="address2" autocomplete="address-line2" maxlength="150" placeholder="Apartment, suite, unit"></label>
+              <div class="profile-fields profile-fields-two">
+                <label>City<input name="city" autocomplete="address-level2" maxlength="100" placeholder="City"></label>
+                <label>State / region<input name="region" autocomplete="address-level1" maxlength="100" placeholder="State or region"></label>
+              </div>
+              <div class="profile-fields profile-fields-two">
+                <label>Postal code<input name="postalCode" autocomplete="postal-code" maxlength="20" placeholder="Postal code"></label>
+                <label>Country<input name="country" autocomplete="country-name" maxlength="100" placeholder="Country"></label>
+              </div>
+            </div>
+          </section>
+
+          <div class="profile-save-row">
+            <p class="profile-status" role="status" aria-live="polite"></p>
+            <button class="profile-save" type="submit">SAVE MY DETAILS <span>→</span></button>
+          </div>
         </form>
-        <p class="profile-status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><a class="wordmark" href="index.html">BLACK SHIRTS ONLY<span>.</span></a><p>ONE GREAT TEE. THAT’S THE WHOLE IDEA.</p><div><span>© 2026</span><a href="mailto:hello@blackshirtsonly.com">HELLO@BLACKSHIRTSONLY.COM</a></div></footer>
 </body>
 </html>
