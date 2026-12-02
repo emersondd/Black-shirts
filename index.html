@@ -1,30 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111111">
   <meta name="description" content="The Black Tee — one perfectly considered black T-shirt, in S, M, L, and XL.">
   <title>The Black Tee — Black Shirts Only</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="account-ui.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="account-ui.css">
+  <script src="script.js" defer></script><script type="module" src="account-status.js"></script>
 </head>
 <body>
   <div class="announcement"><span>THE ONE TEE</span><span>BLACK / COTTON / EVERY DAY</span><span>FREE SHIPPING OVER $75</span></div>
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Black Shirts Only home">BLACK SHIRTS ONLY<span>.</span></a>
     <nav class="main-nav" aria-label="Main navigation"><a href="#product">THE TEE</a><a href="#story">WHY ONE?</a><a href="#details">DETAILS</a></nav>
+    <a class="account-trigger" href="account.html">LOG IN / SIGN UP</a>
+    <button class="header-signout" type="button" hidden>SIGN OUT</button>
     <button class="cart-trigger" type="button" aria-label="Open shopping bag">BAG <span class="cart-count">0</span></button>
   </header>
   <main id="top">
     <section class="product-section" id="product">
-      <div class="product-gallery">
-        <div class="gallery-label">NO. 001 / BLACK</div>
-        <img src="https://images.unsplash.com/photo-1583743814966-8936f37f4678?auto=format&fit=crop&w=1200&q=90" onerror="this.onerror=null;this.src='product-black-shirt.svg'" alt="Black cotton T-shirt">
+      <div class="product-gallery"><div class="gallery-label">NO. 001 / BLACK</div>
+        <img class="product-photo" src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1200&q=90" alt="Black cotton T-shirt product photo" onerror="this.onerror=null;this.src='product-black-shirt.svg'">
         <div class="gallery-caption"><span>CLASSIC FIT</span><span>FRONT VIEW</span></div>
       </div>
       <div class="product-info">

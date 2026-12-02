@@ -1,15 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400" role="img" aria-labelledby="title desc">
-  <title id="title">Black cotton T-shirt</title>
-  <desc id="desc">A black classic-fit T-shirt on a soft neutral background.</desc>
-  <defs>
-    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#d9d7cf"/><stop offset="1" stop-color="#c6c3ba"/></linearGradient>
-    <linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#292a28"/><stop offset=".48" stop-color="#090a09"/><stop offset="1" stop-color="#20211f"/></linearGradient>
-    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur stdDeviation="24"/></filter>
-  </defs>
-  <path fill="url(#bg)" d="M0 0h1200v1400H0z"/>
-  <ellipse cx="600" cy="1200" rx="360" ry="48" fill="#494843" opacity=".28" filter="url(#shadow)"/>
-  <path fill="url(#shirt)" d="m389 174 111-43c24 53 60 80 100 80s76-27 100-80l111 43 198 127-128 210-104-58v758c-111 37-243 37-354 0V453l-104 58-128-210z"/>
-  <path fill="#30312e" opacity=".7" d="m500 131 48-18c13 36 31 68 52 96-36 13-72 9-106-10l-18-43zm200 0-48-18c-13 36-31 68-52 96 36 13 72 9 106-10l18-43z"/>
-  <path fill="none" stroke="#393a37" stroke-width="8" opacity=".65" d="M498 134c24 53 60 80 102 80s78-27 102-80M422 460v728m356-728v728"/>
-  <path fill="#77766d" opacity=".16" d="m294 301 104 172 110-39-5 534c-70-142-132-365-209-667zm612 0L802 473l-110-39 5 534c70-142 132-365 209-667z"/>
+<title id="title">Black T-shirt on a dark studio backdrop</title><desc id="desc">A black cotton T-shirt photographed-style against a warm charcoal background.</desc>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#b8b2a7"/><stop offset="1" stop-color="#77736b"/></linearGradient><linearGradient id="tee" x2="1" y2=".4"><stop stop-color="#292a29"/><stop offset=".42" stop-color="#080909"/><stop offset=".8" stop-color="#171817"/><stop offset="1" stop-color="#30312f"/></linearGradient><radialGradient id="light"><stop stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="32"/></filter></defs>
+<path fill="url(#bg)" d="M0 0h1200v1400H0z"/><ellipse cx="603" cy="1120" rx="385" ry="130" fill="url(#light)" opacity=".55"/><ellipse cx="600" cy="1250" rx="350" ry="50" fill="#171817" opacity=".55" filter="url(#blur)"/>
+<path fill="url(#tee)" d="m389 176 115-47c19 49 53 79 96 79s77-30 96-79l115 47 188 130-119 202-108-59v692c-106 48-242 48-348 0V449l-108 59-119-202z"/>
+<path fill="#3b3c39" opacity=".72" d="M504 129c19 49 53 79 96 79s77-30 96-79l-31-13c-15 39-38 62-65 62s-50-23-65-62z"/><path fill="none" stroke="#474844" stroke-width="6" opacity=".55" d="M505 132c19 49 53 79 95 79s76-30 95-79M413 460v706m374-706v706"/>
+<path fill="#85847c" opacity=".08" d="m281 306 105 165 119-35-9 648c-65-144-139-409-215-778zm638 0L814 471l-119-35 9 648c65-144 139-409 215-778z"/>
 </svg>
