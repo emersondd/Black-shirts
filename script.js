@@ -1,12 +1,15 @@
 const PRODUCT = {
   name: 'The Black Tee', price: 32,
-  image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85'
+  image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85',
+  variantsBySize: {}
 };
 const cart = [];
 let selectedSize = null;
 let toastTimer;
 const status = document.querySelector('.selection-status');
 const addButton = document.querySelector('.add-button');
+const printifyStatus = document.querySelector('.printify-status');
+
 function renderCart() {
   const count = cart.reduce((total, item) => total + item.quantity, 0);
   document.querySelectorAll('.cart-count').forEach(element => element.textContent = count);
@@ -30,6 +33,34 @@ function closeCart() {
   const drawer = document.querySelector('.cart-drawer'); drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
   document.querySelector('.cart-backdrop').hidden = true; document.body.classList.remove('cart-open');
 }
+async function loadPrintifyProduct() {
+  try {
+    const { PRINTIFY_PRODUCT_ENDPOINT } = await import('./printify-config.js');
+    const response = await fetch(PRINTIFY_PRODUCT_ENDPOINT, { headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error(`Product endpoint returned ${response.status}`);
+    const product = await response.json();
+    if (product.title) {
+      PRODUCT.name = product.title;
+      const heading = document.querySelector('.product-info h1');
+      if (heading) heading.innerHTML = product.title.replace(/ /g, '<br>');
+    }
+    if (product.image) {
+      PRODUCT.image = product.image;
+      const image = document.querySelector('.product-photo');
+      image.onerror = () => { image.onerror = null; image.src = 'product-black-shirt.svg'; };
+      image.src = product.image;
+    }
+    const availableVariants = Array.isArray(product.variants) ? product.variants.filter(variant => variant.available) : [];
+    for (const size of ['S', 'M', 'L', 'XL']) {
+      const matches = availableVariants.filter(variant => new RegExp(`(^|[^A-Z0-9])${size}(?=$|[^A-Z0-9])`, 'i').test(variant.title));
+      if (matches.length === 1) PRODUCT.variantsBySize[size] = matches[0].id;
+    }
+    if (printifyStatus) printifyStatus.textContent = 'Product connected';
+  } catch (error) {
+    if (printifyStatus) printifyStatus.textContent = 'Showing the site product image. Printify product connection is not available yet.';
+    console.info('Printify product is not connected:', error.message);
+  }
+}
 document.querySelector('.size-options').addEventListener('click', event => {
   const button = event.target.closest('[data-size]'); if (!button) return;
   selectedSize = button.dataset.size;
@@ -39,7 +70,8 @@ document.querySelector('.size-options').addEventListener('click', event => {
 addButton.addEventListener('click', () => {
   if (!selectedSize) return;
   const existing = cart.find(item => item.size === selectedSize);
-  if (existing) existing.quantity += 1; else cart.push({ size: selectedSize, quantity: 1 });
+  if (existing) existing.quantity += 1;
+  else cart.push({ size: selectedSize, quantity: 1, printifyVariantId: PRODUCT.variantsBySize[selectedSize] || null });
   renderCart(); showToast(`The Black Tee / ${selectedSize} added to your bag`);
 });
 document.querySelector('.cart-trigger').addEventListener('click', openCart);
@@ -56,3 +88,4 @@ document.querySelector('.dialog-close').addEventListener('click', () => document
 document.querySelector('.size-dialog').addEventListener('click', event => { if (event.target === event.currentTarget) event.currentTarget.close(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCart(); });
 renderCart();
+loadPrintifyProduct();
