@@ -1,8 +1,11 @@
-// Firebase web app configuration. These values identify your Firebase project;
-// they are not server credentials. See FIREBASE_SETUP.md for setup instructions.
+// Firebase web app configuration for Emery's Seasonings.
+// These values identify the Firebase project and are safe for browser use.
 export default {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyDlWUA50ohTiUDYKGPuRWqI3O1kqHyJYPc',
+  authDomain: 'emery-s-seasonings.firebaseapp.com',
+  projectId: 'emery-s-seasonings',
+  storageBucket: 'emery-s-seasonings.firebasestorage.app',
+  messagingSenderId: '718274315121',
+  appId: '1:718274315121:web:7b15aa0c617aa545592cd0',
+  measurementId: 'G-0SNT67MNNR'
 };
