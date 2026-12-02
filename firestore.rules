@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in customer can read and write only their own profile document.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'fullName', 'phone', 'address1', 'address2', 'city',
+          'region', 'postalCode', 'country', 'updatedAt'
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 30
+        && request.resource.data.address1 is string
+        && request.resource.data.address1.size() <= 150
+        && request.resource.data.address2 is string
+        && request.resource.data.address2.size() <= 150
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 100
+        && request.resource.data.region is string
+        && request.resource.data.region.size() <= 100
+        && request.resource.data.postalCode is string
+        && request.resource.data.postalCode.size() <= 20
+        && request.resource.data.country is string
+        && request.resource.data.country.size() <= 100;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
