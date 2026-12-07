@@ -3,7 +3,14 @@
   "description": "Secure server-side Printify product endpoint for Black Shirts Only",
   "private": true,
   "main": "index.js",
-  "engines": { "node": "22" },
-  "scripts": { "lint": "node --check index.js" },
-  "dependencies": { "firebase-functions": "^6.3.2" }
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "lint": "node --check index.js"
+  },
+  "dependencies": {
+    "firebase-functions": "^6.3.2",
+    "stripe": "^23.2.0"
+  }
 }
