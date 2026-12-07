@@ -29,24 +29,27 @@ async function startEmbeddedCheckout() {
     }
 
     const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
-    const clientSecret = fetch(CREATE_CHECKOUT_SESSION_URL, {
+    const response = await fetch(CREATE_CHECKOUT_SESSION_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ items })
-    }).then(async response => {
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to start checkout.');
-      if (!result.client_secret) throw new Error('Checkout did not return a client secret.');
-      return result.client_secret;
     });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || `Unable to start checkout (HTTP ${response.status}).`);
+    if (!result.client_secret) throw new Error('Checkout did not return a client secret.');
 
-    const checkout = stripe.initCheckoutFormSdk({ clientSecret, appearance });
+    const checkout = stripe.initCheckoutFormSdk({ clientSecret: result.client_secret, appearance });
     const form = checkout.createForm({ layout: 'expanded' });
     form.mount('#checkout-form');
 
     const loadActionsResult = await checkout.loadActions();
     if (loadActionsResult.type !== 'success') {
-      throw new Error('Could not load the payment form. Please try again.');
+      console.error('Stripe Checkout form load failed:', loadActionsResult);
+      const loadError = loadActionsResult.error;
+      const detail = typeof loadError === 'string'
+        ? loadError
+        : loadError?.message || loadError?.type || 'Stripe returned an unspecified loading error.';
+      throw new Error(`Could not load the payment form: ${detail}`);
     }
 
     form.on('confirm', async event => {
