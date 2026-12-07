@@ -1,5 +1,5 @@
 const PRODUCT = {
-  name: 'The Black Tee',
+  name: '',
   price: null,
   image: '',
   variantsBySize: {}
@@ -14,14 +14,10 @@ const printifyStatus = document.querySelector('.printify-status');
 const productPhoto = document.querySelector('.product-photo');
 const displayedPrice = document.querySelector('.price-row .price');
 const addPrice = addButton.querySelector(':scope > span:last-child');
+const productHeading = document.querySelector('.product-info h1');
 
-function showPrice(price) {
-  const value = Number.isFinite(price) && price >= 0 ? `$${price.toFixed(2)}` : '';
-  if (displayedPrice) displayedPrice.textContent = value;
-  if (addPrice) addPrice.textContent = value;
-}
-
-// Keep the gallery empty and white until an actual Printify photo loads.
+// Clear the site fallback title and price immediately; show only Printify data.
+if (productHeading) productHeading.textContent = '';
 if (productPhoto) {
   productPhoto.removeAttribute('src');
   productPhoto.style.backgroundColor = '#fff';
@@ -38,6 +34,12 @@ galleryStyle.textContent = `
   .product-thumbnail img { display:block; width:100%; height:100%; object-fit:cover; }
 `;
 document.head.append(galleryStyle);
+
+function showPrice(price) {
+  const value = Number.isFinite(price) && price >= 0 ? `$${price.toFixed(2)}` : '';
+  if (displayedPrice) displayedPrice.textContent = value;
+  if (addPrice) addPrice.textContent = value;
+}
 
 function formatPrice(price) {
   return `$${Number(price).toFixed(2)}`;
@@ -103,8 +105,7 @@ function closeCart() {
 function showPrintifyGallery(images, title) {
   if (!productPhoto || images.length === 0) return;
 
-  const gallery = productPhoto.parentElement;
-  let thumbnails = gallery.querySelector('.product-thumbnails');
+  let thumbnails = productPhoto.parentElement.querySelector('.product-thumbnails');
   if (!thumbnails) {
     thumbnails = document.createElement('div');
     thumbnails.className = 'product-thumbnails';
@@ -150,7 +151,7 @@ function refreshSelectedPrice() {
   const price = variant && Number.isFinite(variant.price) ? variant.price : null;
   PRODUCT.price = price;
   showPrice(price);
-  addButton.disabled = !variant || !Number.isFinite(variant.price);
+  addButton.disabled = !PRODUCT.name || !variant || !Number.isFinite(variant.price);
 }
 
 async function loadPrintifyProduct() {
@@ -160,17 +161,16 @@ async function loadPrintifyProduct() {
     if (!response.ok) throw new Error(`Product endpoint returned ${response.status}`);
     const product = await response.json();
 
-    if (product.title) {
-      PRODUCT.name = product.title;
-      const heading = document.querySelector('.product-info h1');
-      if (heading) heading.textContent = product.title;
+    if (typeof product.title === 'string' && product.title.trim()) {
+      PRODUCT.name = product.title.trim();
+      if (productHeading) productHeading.textContent = PRODUCT.name;
     }
 
     const photos = Array.isArray(product.images)
       ? product.images.filter(photo => photo && typeof photo.src === 'string' && photo.src)
       : (product.image ? [{ src: product.image, is_default: true }] : []);
     photos.sort((a, b) => Number(Boolean(b.is_default)) - Number(Boolean(a.is_default)));
-    showPrintifyGallery(photos, product.title);
+    showPrintifyGallery(photos, PRODUCT.name);
 
     const variants = Array.isArray(product.variants) ? product.variants.filter(item => item.available) : [];
     for (const size of ['S', 'M', 'L', 'XL']) {
@@ -193,13 +193,13 @@ async function loadPrintifyProduct() {
     if (selectedSize) {
       refreshSelectedPrice();
     } else {
-      // Show Small's Printify price by default; choosing another size updates it.
       const smallVariant = PRODUCT.variantsBySize.S;
       PRODUCT.price = smallVariant ? smallVariant.price : null;
       showPrice(PRODUCT.price);
     }
   } catch (error) {
     if (printifyStatus) printifyStatus.textContent = 'Printify product photos are unavailable right now.';
+    if (productHeading) productHeading.textContent = '';
     showPrice(null);
     addButton.disabled = true;
     console.info('Printify product is not connected:', error.message);
@@ -222,7 +222,7 @@ document.querySelector('.size-options').addEventListener('click', event => {
 addButton.addEventListener('click', () => {
   if (!selectedSize) return;
   const variant = PRODUCT.variantsBySize[selectedSize];
-  if (!variant || !Number.isFinite(variant.price)) return;
+  if (!variant || !Number.isFinite(variant.price) || !PRODUCT.name) return;
   const existing = cart.find(item => item.size === selectedSize);
   if (existing) existing.quantity += 1;
   else cart.push({
