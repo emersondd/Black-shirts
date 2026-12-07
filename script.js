@@ -16,7 +16,6 @@ const displayedPrice = document.querySelector('.price-row .price');
 const addPrice = addButton.querySelector(':scope > span:last-child');
 const productHeading = document.querySelector('.product-info h1');
 
-// Clear the site fallback title and price immediately; show only Printify data.
 if (productHeading) productHeading.textContent = '';
 if (productPhoto) {
   productPhoto.removeAttribute('src');
@@ -28,10 +27,32 @@ addButton.disabled = true;
 
 const galleryStyle = document.createElement('style');
 galleryStyle.textContent = `
-  .product-thumbnails { display:flex; gap:10px; overflow-x:auto; padding:12px 0; }
-  .product-thumbnail { flex:0 0 64px; width:64px; height:72px; padding:3px; border:1px solid #d8d5cb; background:#fff; cursor:pointer; }
-  .product-thumbnail[aria-current="true"] { border:2px solid #171713; }
-  .product-thumbnail img { display:block; width:100%; height:100%; object-fit:cover; }
+  .product-thumbnails {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    width: 100%;
+    padding: 14px 8px 18px;
+    background: #fffefa;
+  }
+  .product-thumbnail {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 108px;
+    padding: 4px;
+    border: 2px solid #d8d5cb;
+    background: #fff;
+    cursor: pointer;
+  }
+  .product-thumbnail[aria-current="true"] {
+    border: 3px solid #171713;
+  }
+  .product-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 `;
 document.head.append(galleryStyle);
 
@@ -120,6 +141,7 @@ function showPrintifyGallery(images, title) {
     button.className = 'product-thumbnail';
     button.setAttribute('aria-label', `Show product photo ${index + 1}`);
     button.setAttribute('aria-current', String(index === 0));
+
     const thumbnailImage = document.createElement('img');
     thumbnailImage.src = photo.src;
     thumbnailImage.alt = '';
