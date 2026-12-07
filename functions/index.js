@@ -9,7 +9,11 @@ const storefrontOrigin = defineString('STOREFRONT_ORIGIN');
 exports.printifyProduct = onRequest({
   region: 'us-central1',
   secrets: [printifyToken],
-  cors: [storefrontOrigin.value()]
+  cors: [...new Set([
+    storefrontOrigin.value(),
+    'https://blackt-shirtsonly.com',
+    'https://www.blackt-shirtsonly.com'
+  ])]
 }, async (req, res) => {
   if (req.method !== 'GET') {
     res.set('Allow', 'GET');
