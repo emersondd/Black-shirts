@@ -27,13 +27,20 @@ addButton.disabled = true;
 
 const galleryStyle = document.createElement('style');
 galleryStyle.textContent = `
+  .product-gallery {
+    display: flex;
+    flex-direction: column;
+  }
   .product-thumbnails {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     overflow-x: auto;
+    overflow-y: hidden;
     width: 100%;
-    padding: 14px 8px 18px;
-    background: #fffefa;
+    min-height: 118px;
+    padding: 10px 8px 12px;
+    background: #fff;
+    border-top: 1px solid #d8d5cb;
   }
   .product-thumbnail {
     flex: 0 0 96px;
@@ -212,9 +219,8 @@ async function loadPrintifyProduct() {
           : 'Product connected';
     }
 
-    if (selectedSize) {
-      refreshSelectedPrice();
-    } else {
+    if (selectedSize) refreshSelectedPrice();
+    else {
       const smallVariant = PRODUCT.variantsBySize.S;
       PRODUCT.price = smallVariant ? smallVariant.price : null;
       showPrice(PRODUCT.price);
@@ -247,12 +253,7 @@ addButton.addEventListener('click', () => {
   if (!variant || !Number.isFinite(variant.price) || !PRODUCT.name) return;
   const existing = cart.find(item => item.size === selectedSize);
   if (existing) existing.quantity += 1;
-  else cart.push({
-    size: selectedSize,
-    quantity: 1,
-    price: variant.price,
-    printifyVariantId: variant.id
-  });
+  else cart.push({ size: selectedSize, quantity: 1, price: variant.price, printifyVariantId: variant.id });
   renderCart();
   showToast(`${PRODUCT.name} / ${selectedSize} added to your bag`);
 });
