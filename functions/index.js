@@ -9,7 +9,7 @@ const storefrontOrigin = defineString('STOREFRONT_ORIGIN');
 exports.printifyProduct = onRequest({
   region: 'us-central1',
   secrets: [printifyToken],
-  cors: [storefrontOrigin.value()] 
+  cors: [storefrontOrigin.value()]
 }, async (req, res) => {
   if (req.method !== 'GET') {
     res.set('Allow', 'GET');
@@ -42,14 +42,21 @@ exports.printifyProduct = onRequest({
     const product = await response.json();
     const images = Array.isArray(product.images) ? product.images : [];
     const variants = Array.isArray(product.variants) ? product.variants : [];
-    const defaultImage = images.find(image => image && image.is_default && image.src)
-      || images.find(image => image && image.src);
+    const photos = images
+      .filter(image => image && typeof image.src === 'string' && image.src)
+      .map(image => ({
+        src: String(image.src),
+        is_default: Boolean(image.is_default),
+        variant_ids: Array.isArray(image.variant_ids) ? image.variant_ids.map(String) : []
+      }));
+    const defaultImage = photos.find(image => image.is_default) || photos[0];
 
     return res.json({
       id: String(product.id || productId),
       title: String(product.title || 'The Black Tee'),
       description: String(product.description || ''),
-      image: defaultImage ? String(defaultImage.src) : '',
+      image: defaultImage ? defaultImage.src : '',
+      images: photos,
       variants: variants.map(variant => {
         const cents = Number(variant.price);
         return {

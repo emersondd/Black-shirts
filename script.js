@@ -1,7 +1,7 @@
 const PRODUCT = {
   name: 'The Black Tee',
   price: 32,
-  image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85',
+  image: '',
   variantsBySize: {}
 };
 const cart = [];
@@ -11,6 +11,23 @@ let toastTimer;
 const status = document.querySelector('.selection-status');
 const addButton = document.querySelector('.add-button');
 const printifyStatus = document.querySelector('.printify-status');
+const productPhoto = document.querySelector('.product-photo');
+
+// Do not show the old site placeholder while Printify is loading.
+if (productPhoto) {
+  productPhoto.removeAttribute('src');
+  productPhoto.style.backgroundColor = '#fff';
+  productPhoto.style.objectFit = 'contain';
+}
+
+const galleryStyle = document.createElement('style');
+galleryStyle.textContent = `
+  .product-thumbnails { display:flex; gap:10px; overflow-x:auto; padding:12px 0; }
+  .product-thumbnail { flex:0 0 64px; width:64px; height:72px; padding:3px; border:1px solid #d8d5cb; background:#fff; cursor:pointer; }
+  .product-thumbnail[aria-current="true"] { border:2px solid #171713; }
+  .product-thumbnail img { display:block; width:100%; height:100%; object-fit:cover; }
+`;
+document.head.append(galleryStyle);
 
 function formatPrice(price) {
   return `$${Number(price).toFixed(2)}`;
@@ -27,7 +44,7 @@ function renderCart() {
 
   document.querySelector('.cart-items').innerHTML = cart.map((item, index) => `
     <article class="cart-line">
-      <img src="${PRODUCT.image}" alt="">
+      ${PRODUCT.image ? `<img src="${PRODUCT.image}" alt="">` : ''}
       <div>
         <h3>${PRODUCT.name}</h3>
         <p>Black / Size ${item.size}</p>
@@ -74,6 +91,51 @@ function closeCart() {
   document.body.classList.remove('cart-open');
 }
 
+function showPrintifyGallery(images, title) {
+  if (!productPhoto || !images.length) return;
+
+  const gallery = productPhoto.parentElement;
+  let thumbnails = gallery.querySelector('.product-thumbnails');
+  if (!thumbnails) {
+    thumbnails = document.createElement('div');
+    thumbnails.className = 'product-thumbnails';
+    thumbnails.setAttribute('aria-label', 'Product photos');
+    productPhoto.insertAdjacentElement('afterend', thumbnails);
+  }
+
+  thumbnails.replaceChildren();
+  images.forEach((photo, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'product-thumbnail';
+    button.setAttribute('aria-label', `Show product photo ${index + 1}`);
+    button.setAttribute('aria-current', String(index === 0));
+    const thumbnailImage = document.createElement('img');
+    thumbnailImage.src = photo.src;
+    thumbnailImage.alt = '';
+    thumbnailImage.loading = 'lazy';
+    button.append(thumbnailImage);
+    button.addEventListener('click', () => selectGalleryImage(photo, button, thumbnails, title));
+    thumbnails.append(button);
+  });
+
+  selectGalleryImage(images[0], thumbnails.querySelector('button'), thumbnails, title);
+}
+
+function selectGalleryImage(photo, button, thumbnails, title) {
+  const preload = new Image();
+  preload.onload = () => {
+    productPhoto.src = photo.src;
+    productPhoto.alt = title || 'Printify product';
+    PRODUCT.image = photo.src;
+    thumbnails.querySelectorAll('button').forEach(item => {
+      item.setAttribute('aria-current', String(item === button));
+    });
+  };
+  preload.onerror = () => console.warn('Could not load Printify product photo:', photo.src);
+  preload.src = photo.src;
+}
+
 async function loadPrintifyProduct() {
   try {
     const { PRINTIFY_PRODUCT_ENDPOINT } = await import('./printify-config.js');
@@ -88,17 +150,11 @@ async function loadPrintifyProduct() {
       if (heading) heading.textContent = product.title;
     }
 
-    if (product.image) {
-      PRODUCT.image = product.image;
-      const image = document.querySelector('.product-photo');
-      if (image) {
-        image.onerror = () => {
-          image.onerror = null;
-          image.src = 'product-black-shirt.svg';
-        };
-        image.src = product.image;
-      }
-    }
+    const photos = Array.isArray(product.images)
+      ? product.images.filter(photo => photo && typeof photo.src === 'string' && photo.src)
+      : (product.image ? [{ src: product.image, is_default: true }] : []);
+    photos.sort((a, b) => Number(Boolean(b.is_default)) - Number(Boolean(a.is_default)));
+    showPrintifyGallery(photos, product.title);
 
     const availableVariants = Array.isArray(product.variants)
       ? product.variants.filter(variant => variant.available)
@@ -108,7 +164,6 @@ async function loadPrintifyProduct() {
       const matches = availableVariants.filter(variant =>
         new RegExp(`(^|[^A-Z0-9])${size}(?=$|[^A-Z0-9])`, 'i').test(variant.title)
       );
-
       if (matches.length === 1) {
         PRODUCT.variantsBySize[size] = {
           id: matches[0].id,
@@ -127,7 +182,7 @@ async function loadPrintifyProduct() {
     if (printifyStatus) printifyStatus.textContent = 'Product connected';
   } catch (error) {
     if (printifyStatus) {
-      printifyStatus.textContent = 'Showing the site product image. Printify product connection is not available yet.';
+      printifyStatus.textContent = 'Printify product photos are unavailable right now.';
     }
     console.info('Printify product is not connected:', error.message);
   }
@@ -136,7 +191,6 @@ async function loadPrintifyProduct() {
 document.querySelector('.size-options').addEventListener('click', event => {
   const button = event.target.closest('[data-size]');
   if (!button) return;
-
   selectedSize = button.dataset.size;
   document.querySelectorAll('.size-button').forEach(item => {
     const selected = item === button;
@@ -145,36 +199,26 @@ document.querySelector('.size-options').addEventListener('click', event => {
   });
 
   const variant = PRODUCT.variantsBySize[selectedSize];
-  if (variant) {
-    PRODUCT.price = variant.price;
-  }
-
+  if (variant) PRODUCT.price = variant.price;
   const displayedPrice = document.querySelector('.price-row .price');
   if (displayedPrice) displayedPrice.textContent = formatPrice(PRODUCT.price);
-
   const addPrice = addButton.querySelector(':scope > span:last-child');
   if (addPrice) addPrice.textContent = formatPrice(PRODUCT.price);
-
   if (status) status.textContent = `Size ${selectedSize} selected`;
   addButton.disabled = false;
 });
 
 addButton.addEventListener('click', () => {
   if (!selectedSize) return;
-
   const variant = PRODUCT.variantsBySize[selectedSize];
   const existing = cart.find(item => item.size === selectedSize);
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({
-      size: selectedSize,
-      quantity: 1,
-      price: variant ? variant.price : PRODUCT.price,
-      printifyVariantId: variant ? variant.id : null
-    });
-  }
-
+  if (existing) existing.quantity += 1;
+  else cart.push({
+    size: selectedSize,
+    quantity: 1,
+    price: variant ? variant.price : PRODUCT.price,
+    printifyVariantId: variant ? variant.id : null
+  });
   renderCart();
   showToast(`${PRODUCT.name} / ${selectedSize} added to your bag`);
 });
@@ -182,39 +226,30 @@ addButton.addEventListener('click', () => {
 document.querySelector('.cart-trigger').addEventListener('click', openCart);
 document.querySelector('.cart-close').addEventListener('click', closeCart);
 document.querySelector('.cart-backdrop').addEventListener('click', closeCart);
-
 document.querySelector('.cart-items').addEventListener('click', event => {
   const removeButton = event.target.closest('[data-remove]');
-  if (removeButton) {
-    cart.splice(Number(removeButton.dataset.remove), 1);
-  }
-
+  if (removeButton) cart.splice(Number(removeButton.dataset.remove), 1);
   const quantityButton = event.target.closest('[data-quantity]');
   if (quantityButton) {
     const index = Number(quantityButton.dataset.quantity);
     cart[index].quantity += Number(quantityButton.dataset.change);
     if (cart[index].quantity <= 0) cart.splice(index, 1);
   }
-
   renderCart();
 });
 
 document.querySelector('.checkout-button').addEventListener('click', () => {
   if (cart.length) showToast('Checkout is coming soon');
 });
-
 document.querySelector('.size-guide').addEventListener('click', () => {
   document.querySelector('.size-dialog').showModal();
 });
-
 document.querySelector('.dialog-close').addEventListener('click', () => {
   document.querySelector('.size-dialog').close();
 });
-
 document.querySelector('.size-dialog').addEventListener('click', event => {
   if (event.target === event.currentTarget) event.currentTarget.close();
 });
-
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeCart();
 });
