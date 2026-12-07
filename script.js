@@ -193,8 +193,10 @@ async function loadPrintifyProduct() {
     if (selectedSize) {
       refreshSelectedPrice();
     } else {
-      // Keep the product price blank until a size-specific Printify price is known.
-      showPrice(null);
+      // Show Small's Printify price by default; choosing another size updates it.
+      const smallVariant = PRODUCT.variantsBySize.S;
+      PRODUCT.price = smallVariant ? smallVariant.price : null;
+      showPrice(PRODUCT.price);
     }
   } catch (error) {
     if (printifyStatus) printifyStatus.textContent = 'Printify product photos are unavailable right now.';
