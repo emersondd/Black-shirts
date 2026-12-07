@@ -1,6 +1,6 @@
 const PRODUCT = {
   name: 'The Black Tee',
-  price: 32,
+  price: null,
   image: '',
   variantsBySize: {}
 };
@@ -12,13 +12,23 @@ const status = document.querySelector('.selection-status');
 const addButton = document.querySelector('.add-button');
 const printifyStatus = document.querySelector('.printify-status');
 const productPhoto = document.querySelector('.product-photo');
+const displayedPrice = document.querySelector('.price-row .price');
+const addPrice = addButton.querySelector(':scope > span:last-child');
 
-// Do not show the old site placeholder while Printify is loading.
+function showPrice(price) {
+  const value = Number.isFinite(price) && price >= 0 ? `$${price.toFixed(2)}` : '';
+  if (displayedPrice) displayedPrice.textContent = value;
+  if (addPrice) addPrice.textContent = value;
+}
+
+// Keep the gallery empty and white until an actual Printify photo loads.
 if (productPhoto) {
   productPhoto.removeAttribute('src');
   productPhoto.style.backgroundColor = '#fff';
   productPhoto.style.objectFit = 'contain';
 }
+showPrice(null);
+addButton.disabled = true;
 
 const galleryStyle = document.createElement('style');
 galleryStyle.textContent = `
@@ -41,7 +51,6 @@ function renderCart() {
 
   const drawer = document.querySelector('.cart-drawer');
   drawer.classList.toggle('is-empty', count === 0);
-
   document.querySelector('.cart-items').innerHTML = cart.map((item, index) => `
     <article class="cart-line">
       ${PRODUCT.image ? `<img src="${PRODUCT.image}" alt="">` : ''}
@@ -92,7 +101,7 @@ function closeCart() {
 }
 
 function showPrintifyGallery(images, title) {
-  if (!productPhoto || !images.length) return;
+  if (!productPhoto || images.length === 0) return;
 
   const gallery = productPhoto.parentElement;
   let thumbnails = gallery.querySelector('.product-thumbnails');
@@ -136,12 +145,19 @@ function selectGalleryImage(photo, button, thumbnails, title) {
   preload.src = photo.src;
 }
 
+function refreshSelectedPrice() {
+  const variant = selectedSize ? PRODUCT.variantsBySize[selectedSize] : null;
+  const price = variant && Number.isFinite(variant.price) ? variant.price : null;
+  PRODUCT.price = price;
+  showPrice(price);
+  addButton.disabled = !variant || !Number.isFinite(variant.price);
+}
+
 async function loadPrintifyProduct() {
   try {
     const { PRINTIFY_PRODUCT_ENDPOINT } = await import('./printify-config.js');
     const response = await fetch(PRINTIFY_PRODUCT_ENDPOINT, { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`Product endpoint returned ${response.status}`);
-
     const product = await response.json();
 
     if (product.title) {
@@ -156,34 +172,34 @@ async function loadPrintifyProduct() {
     photos.sort((a, b) => Number(Boolean(b.is_default)) - Number(Boolean(a.is_default)));
     showPrintifyGallery(photos, product.title);
 
-    const availableVariants = Array.isArray(product.variants)
-      ? product.variants.filter(variant => variant.available)
-      : [];
-
+    const variants = Array.isArray(product.variants) ? product.variants.filter(item => item.available) : [];
     for (const size of ['S', 'M', 'L', 'XL']) {
-      const matches = availableVariants.filter(variant =>
+      const matches = variants.filter(variant =>
         new RegExp(`(^|[^A-Z0-9])${size}(?=$|[^A-Z0-9])`, 'i').test(variant.title)
       );
-      if (matches.length === 1) {
-        PRODUCT.variantsBySize[size] = {
-          id: matches[0].id,
-          price: Number.isFinite(matches[0].price) ? matches[0].price : PRODUCT.price
-        };
+      if (matches.length === 1 && Number.isFinite(matches[0].price)) {
+        PRODUCT.variantsBySize[size] = { id: matches[0].id, price: matches[0].price };
       }
     }
 
-    const firstVariant = Object.values(PRODUCT.variantsBySize)[0];
-    if (firstVariant) {
-      PRODUCT.price = firstVariant.price;
-      const displayedPrice = document.querySelector('.price-row .price');
-      if (displayedPrice) displayedPrice.textContent = formatPrice(PRODUCT.price);
+    if (printifyStatus) {
+      printifyStatus.textContent = photos.length > 1
+        ? `Product connected · ${photos.length} photos`
+        : photos.length === 1
+          ? 'Product connected · 1 photo'
+          : 'Product connected';
     }
 
-    if (printifyStatus) printifyStatus.textContent = 'Product connected';
-  } catch (error) {
-    if (printifyStatus) {
-      printifyStatus.textContent = 'Printify product photos are unavailable right now.';
+    if (selectedSize) {
+      refreshSelectedPrice();
+    } else {
+      // Keep the product price blank until a size-specific Printify price is known.
+      showPrice(null);
     }
+  } catch (error) {
+    if (printifyStatus) printifyStatus.textContent = 'Printify product photos are unavailable right now.';
+    showPrice(null);
+    addButton.disabled = true;
     console.info('Printify product is not connected:', error.message);
   }
 }
@@ -197,27 +213,21 @@ document.querySelector('.size-options').addEventListener('click', event => {
     item.classList.toggle('selected', selected);
     item.setAttribute('aria-pressed', String(selected));
   });
-
-  const variant = PRODUCT.variantsBySize[selectedSize];
-  if (variant) PRODUCT.price = variant.price;
-  const displayedPrice = document.querySelector('.price-row .price');
-  if (displayedPrice) displayedPrice.textContent = formatPrice(PRODUCT.price);
-  const addPrice = addButton.querySelector(':scope > span:last-child');
-  if (addPrice) addPrice.textContent = formatPrice(PRODUCT.price);
   if (status) status.textContent = `Size ${selectedSize} selected`;
-  addButton.disabled = false;
+  refreshSelectedPrice();
 });
 
 addButton.addEventListener('click', () => {
   if (!selectedSize) return;
   const variant = PRODUCT.variantsBySize[selectedSize];
+  if (!variant || !Number.isFinite(variant.price)) return;
   const existing = cart.find(item => item.size === selectedSize);
   if (existing) existing.quantity += 1;
   else cart.push({
     size: selectedSize,
     quantity: 1,
-    price: variant ? variant.price : PRODUCT.price,
-    printifyVariantId: variant ? variant.id : null
+    price: variant.price,
+    printifyVariantId: variant.id
   });
   renderCart();
   showToast(`${PRODUCT.name} / ${selectedSize} added to your bag`);
@@ -237,7 +247,6 @@ document.querySelector('.cart-items').addEventListener('click', event => {
   }
   renderCart();
 });
-
 document.querySelector('.checkout-button').addEventListener('click', () => {
   if (cart.length) showToast('Checkout is coming soon');
 });
