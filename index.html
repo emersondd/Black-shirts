@@ -35,27 +35,22 @@
 <script>
   async function loadPrintifyProduct() {
     const endpoint =
-      "https://us-central1-black-tee-bbefc.cloudfunctions.net/printifyProduct";
+      "https://us-central1.black-tee-bbefc.cloudfunctions.net/printifyProduct";
 
     try {
       const response = await fetch(endpoint);
+      if (!response.ok) throw new Error("Request failed: " + response.status);
 
-      if (!response.ok) {
-        throw new Error("Printify returned status " + response.status);
-      }
       const product = await response.json();
-      const image = document.getElementById("product-image");
-      const title = document.getElementById("product-title");
+      const image = document.querySelector(".product-photo");
 
-      if (product.image) {
-        image.src = product.image;
+      if (!image || !product.image) {
+        throw new Error("Product photo was not found");
       }
 
+      image.src = product.image;
       image.alt = product.title || "Printify product";
-      title.textContent = product.title || "Printify product";
     } catch (error) {
-      document.getElementById("product-title").textContent =
-        "Could not load Printify product";
       console.error("Printify product error:", error);
     }
   }
