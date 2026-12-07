@@ -35,21 +35,19 @@
 <script>
   async function loadPrintifyProduct() {
     const endpoint =
-      "https://us-central1.black-tee-bbefc.cloudfunctions.net/printifyProduct";
+      "https://us-central1-black-tee-bbefc.cloudfunctions.net/printifyProduct";
 
     try {
       const response = await fetch(endpoint);
-      if (!response.ok) throw new Error("Request failed: " + response.status);
+      if (!response.ok) throw new Error("HTTP " + response.status);
 
       const product = await response.json();
       const image = document.querySelector(".product-photo");
 
-      if (!image || !product.image) {
-        throw new Error("Product photo was not found");
+      if (image && product.image) {
+        image.src = product.image;
+        image.alt = product.title || "Printify product";
       }
-
-      image.src = product.image;
-      image.alt = product.title || "Printify product";
     } catch (error) {
       console.error("Printify product error:", error);
     }
