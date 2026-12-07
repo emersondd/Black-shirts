@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Secure Checkout | Black T-Shirts Only</title>
+  <link rel="canonical" href="https://www.blackt-shirtsonly.com/checkout.html">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://js.stripe.com/dahlia/stripe.js"></script>
+  <script src="checkout.js" defer></script>
+  <style>
+    .embedded-checkout { width: min(720px, calc(100% - 32px)); margin: 64px auto; padding: 32px; background: #fff; color: #171713; }
+    .embedded-checkout h1 { margin-top: 0; }
+    #checkout-status { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main class="embedded-checkout">
+    <a href="index.html">← Back to store</a>
+    <h1>Secure checkout</h1>
+    <p>Complete your order securely using Stripe.</p>
+    <p id="checkout-status" role="status" aria-live="polite">Preparing secure checkout…</p>
+    <div id="checkout-form"></div>
+  </main>
+</body>
+</html>
