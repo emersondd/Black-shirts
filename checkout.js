@@ -1,4 +1,4 @@
-const STRIPE_PUBLISHABLE_KEY = 'pk_test_...';
+const STRIPE_PUBLISHABLE_KEY = 'pk_live_51Ujt9XRjQU4FTR5h5kxgVzIjwDO58wYUfLlyd8Dv9D9CD5opfMN20ScaLv45sGBnpmjjZC3SRAYzwJ4D4XGKWLJF00GZUvDy3O';
 const CREATE_CHECKOUT_SESSION_URL = 'https://us-central1-black-tee-bbefc.cloudfunctions.net/createCheckoutSession';
 const appearance = {
   theme: 'stripe',
