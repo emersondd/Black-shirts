@@ -9,7 +9,7 @@ const storefrontOrigin = defineString('STOREFRONT_ORIGIN');
 exports.printifyProduct = onRequest({
   region: 'us-central1',
   secrets: [printifyToken],
-  cors: [storefrontOrigin.value()]
+  cors: [storefrontOrigin.value()] 
 }, async (req, res) => {
   if (req.method !== 'GET') {
     res.set('Allow', 'GET');
@@ -33,6 +33,7 @@ exports.printifyProduct = onRequest({
         signal: AbortSignal.timeout(10000)
       }
     );
+
     if (!response.ok) {
       console.error('Printify product request failed with status', response.status);
       return res.status(502).json({ error: 'Could not load the connected Printify product.' });
@@ -49,11 +50,15 @@ exports.printifyProduct = onRequest({
       title: String(product.title || 'The Black Tee'),
       description: String(product.description || ''),
       image: defaultImage ? String(defaultImage.src) : '',
-      variants: variants.map(variant => ({
-        id: String(variant.id),
-        title: String(variant.title || ''),
-        available: variant.is_enabled !== false && variant.is_available !== false
-      }))
+      variants: variants.map(variant => {
+        const cents = Number(variant.price);
+        return {
+          id: String(variant.id),
+          title: String(variant.title || ''),
+          price: Number.isFinite(cents) ? cents / 100 : null,
+          available: variant.is_enabled !== false && variant.is_available !== false
+        };
+      })
     });
   } catch (error) {
     console.error('Printify product connection error:', error.name || 'unknown error');
