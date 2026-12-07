@@ -7,6 +7,8 @@ const PRODUCT = {
 const cart = [];
 let selectedSize = null;
 let toastTimer;
+let galleryImages = [];
+let activeGalleryIndex = 0;
 
 const status = document.querySelector('.selection-status');
 const addButton = document.querySelector('.add-button');
@@ -31,6 +33,36 @@ galleryStyle.textContent = `
     display: flex;
     flex-direction: column;
   }
+  .product-image-stage {
+    position: relative;
+    width: 100%;
+  }
+  .product-image-stage .product-photo {
+    display: block;
+    width: 100%;
+  }
+  .gallery-arrow {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 1px solid rgba(23, 23, 19, .2);
+    border-radius: 50%;
+    background: rgba(255, 254, 250, .94);
+    color: #171713;
+    font: 28px/1 sans-serif;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+  }
+  .gallery-arrow:hover { background: #d9ed78; }
+  .gallery-arrow:focus-visible { outline: 3px solid #171713; outline-offset: 3px; }
+  .gallery-arrow:disabled { display: none; }
+  .gallery-arrow--previous { left: 14px; }
+  .gallery-arrow--next { right: 14px; }
   .product-thumbnails {
     display: flex;
     gap: 10px;
@@ -51,14 +83,17 @@ galleryStyle.textContent = `
     background: #fff;
     cursor: pointer;
   }
-  .product-thumbnail[aria-current="true"] {
-    border: 3px solid #171713;
-  }
+  .product-thumbnail[aria-current="true"] { border: 3px solid #171713; }
   .product-thumbnail img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  @media (max-width: 680px) {
+    .gallery-arrow { width: 40px; height: 40px; }
+    .gallery-arrow--previous { left: 10px; }
+    .gallery-arrow--next { right: 10px; }
   }
 `;
 document.head.append(galleryStyle);
@@ -133,12 +168,45 @@ function closeCart() {
 function showPrintifyGallery(images, title) {
   if (!productPhoto || images.length === 0) return;
 
-  let thumbnails = productPhoto.parentElement.querySelector('.product-thumbnails');
+  galleryImages = images;
+  activeGalleryIndex = 0;
+  let stage = productPhoto.closest('.product-image-stage');
+  if (!stage) {
+    stage = document.createElement('div');
+    stage.className = 'product-image-stage';
+    productPhoto.parentElement.insertBefore(stage, productPhoto);
+    stage.append(productPhoto);
+  }
+
+  let previous = stage.querySelector('.gallery-arrow--previous');
+  let next = stage.querySelector('.gallery-arrow--next');
+  if (!previous) {
+    previous = document.createElement('button');
+    previous.type = 'button';
+    previous.className = 'gallery-arrow gallery-arrow--previous';
+    previous.setAttribute('aria-label', 'Show previous product image');
+    previous.textContent = '‹';
+    previous.addEventListener('click', () => selectGalleryIndex(activeGalleryIndex - 1, title));
+    stage.append(previous);
+  }
+  if (!next) {
+    next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'gallery-arrow gallery-arrow--next';
+    next.setAttribute('aria-label', 'Show next product image');
+    next.textContent = '›';
+    next.addEventListener('click', () => selectGalleryIndex(activeGalleryIndex + 1, title));
+    stage.append(next);
+  }
+  previous.disabled = images.length < 2;
+  next.disabled = images.length < 2;
+
+  let thumbnails = productPhoto.parentElement.parentElement.querySelector('.product-thumbnails');
   if (!thumbnails) {
     thumbnails = document.createElement('div');
     thumbnails.className = 'product-thumbnails';
     thumbnails.setAttribute('aria-label', 'Product photos');
-    productPhoto.insertAdjacentElement('afterend', thumbnails);
+    stage.insertAdjacentElement('afterend', thumbnails);
   }
 
   thumbnails.replaceChildren();
@@ -154,21 +222,25 @@ function showPrintifyGallery(images, title) {
     thumbnailImage.alt = '';
     thumbnailImage.loading = 'lazy';
     button.append(thumbnailImage);
-    button.addEventListener('click', () => selectGalleryImage(photo, button, thumbnails, title));
+    button.addEventListener('click', () => selectGalleryIndex(index, title));
     thumbnails.append(button);
   });
 
-  selectGalleryImage(images[0], thumbnails.querySelector('button'), thumbnails, title);
+  selectGalleryIndex(0, title);
 }
 
-function selectGalleryImage(photo, button, thumbnails, title) {
+function selectGalleryIndex(index, title) {
+  if (!galleryImages.length) return;
+  activeGalleryIndex = (index + galleryImages.length) % galleryImages.length;
+  const photo = galleryImages[activeGalleryIndex];
   const preload = new Image();
   preload.onload = () => {
     productPhoto.src = photo.src;
     productPhoto.alt = title || 'Printify product';
     PRODUCT.image = photo.src;
-    thumbnails.querySelectorAll('button').forEach(item => {
-      item.setAttribute('aria-current', String(item === button));
+    document.querySelectorAll('.product-thumbnail').forEach((button, buttonIndex) => {
+      button.setAttribute('aria-current', String(buttonIndex === activeGalleryIndex));
+      if (buttonIndex === activeGalleryIndex) button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
   };
   preload.onerror = () => console.warn('Could not load Printify product photo:', photo.src);
